@@ -76,7 +76,7 @@ function draw() {
   const host = document.getElementById('street-sketch');
   if (host) {
     host.querySelector('canvas').setAttribute('aria-label', 'Generated street of ' + C.name + ', seed ' + SEED);
-    host.dispatchEvent(new CustomEvent('street:drawn', { bubbles: true, detail: { city: CITY, name: C.name, seed: SEED } }));
+    host.dispatchEvent(new CustomEvent('street:drawn', { bubbles: true, detail: { city: CITY, name: C.name, no: C.no, coords: C.coords, sky: C.sky, palette: C.palette, seed: SEED } }));
   }
 }
 function windowResized() {

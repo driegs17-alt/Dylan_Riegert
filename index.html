@@ -1,5 +1,9 @@
 ---
 layout: default
+scripts:
+  - /assets/js/vendor/p5.min.js
+  - /assets/js/facades-street.js
+  - /assets/js/hero-street.js
 description: Dylan Riegert is a graphic designer in Athens, Georgia, making brand identities, posters, information design and generative systems. Open to design roles.
 ---
 {%- assign work = site.work | sort: "order" -%}
@@ -7,16 +11,33 @@ description: Dylan Riegert is a graphic designer in Athens, Georgia, making bran
 
 <section class="hero wrap">
   <p class="rule-header"><span>Graphic designer</span><span>{{ site.location }}</span><span>Portfolio {{ site.time | date: "%Y" }}</span></p>
-  <div class="hero-grid" style="margin-top: clamp(28px, 5vw, 64px);">
-    <h1><span class="hero-sun">{% include doodles/sun.svg %}</span>I design <em>identities</em>, posters &amp; systems that make ideas easier to <span class="scribble">see{% include doodles/underline.svg %}</span>.</h1>
-    <div class="hero-side">
+  <div class="hero-grid">
+    <div class="hero-copy">
       <p class="hero-status">Open to design roles and freelance work</p>
-      <p class="lede" style="color: var(--ink);">I’m Dylan, a graphic design student at the University of Georgia. I work across branding, print, information design and generative code.</p>
+      <h1><span class="hero-sun">{% include doodles/sun.svg %}</span>I design <em>identities</em>, posters &amp; systems that make ideas easier to <span class="scribble">see{% include doodles/underline.svg %}</span>.</h1>
+      <p class="lede">I’m Dylan, a graphic design student at the University of Georgia. I work across branding, print, information design and generative code.</p>
       <div class="button-row">
         <a class="button" href="{{ '/work/' | relative_url }}">See my work</a>
         <a class="button button--ghost" href="{{ '/shop/' | relative_url }}">Shop the prints</a>
       </div>
     </div>
+
+    <figure class="hero-card" data-hero-card style="--sky: #F1E6D2;">
+      <div class="hero-card-paper">
+        <p class="hero-card-head"><span>FAÇADES</span><span data-hc-no>No. 01 / 06</span><span data-hc-coords>32.7765° N, 79.9311° W</span></p>
+        <p class="hero-card-city" data-hc-city>Charleston</p>
+        <div class="hero-card-street" id="street-sketch" data-city="charleston" data-seed="1670" title="Click for a new street">
+          <img src="{{ '/assets/img/shop/charleston-detail.jpg' | relative_url }}" alt="" width="1000" height="1236" class="hero-card-fallback">
+        </div>
+        <ul class="hero-card-swatches" data-hc-swatches aria-hidden="true">
+          <li style="--c:#E9AFA3"></li><li style="--c:#F2D58E"></li><li style="--c:#A9C7D8"></li><li style="--c:#B9CDB0"></li><li style="--c:#22352D"></li>
+        </ul>
+      </div>
+      <figcaption class="hero-card-note">
+        <span class="hero-card-arrow">{% include doodles/arrow.svg %}</span>
+        <span>Drawn live by code. <button type="button" data-hc-new>Click for a new street ↻</button></span>
+      </figcaption>
+    </figure>
   </div>
 </section>
 

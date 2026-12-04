@@ -205,20 +205,37 @@ em, .italic { font-style: italic; }
 
 /* 5. Home ------------------------------------------------------------------ */
 
-.hero { position: relative; padding-block: clamp(32px, 6vw, 88px) clamp(48px, 7vw, 104px); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
-.hero h1 { font-size: clamp(3rem, 7.4vw, 7.2rem); line-height: 0.94; letter-spacing: -0.025em; }
-.hero h1 { position: relative; }
+.hero { position: relative; padding-block: clamp(20px, 3vw, 40px) clamp(56px, 8vw, 120px); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.8fr); gap: clamp(32px, 6vw, 96px); align-items: center; margin-top: clamp(32px, 5vw, 64px); }
+.hero-copy { display: flex; flex-direction: column; gap: clamp(22px, 2.6vw, 32px); }
+.hero h1 { position: relative; font-size: clamp(3rem, 6.6vw, 6.6rem); line-height: 0.94; letter-spacing: -0.025em; }
+.hero .lede { color: var(--ink); max-width: 44ch; }
 .hero-sun { position: absolute; top: -0.36em; left: 6.05em; z-index: -1; width: 1.1em; }
 .hero-sun .doodle { color: var(--marigold); }
 .hero-sun path { stroke-width: 2px; }
-.hero-side { display: flex; flex-direction: column; gap: 28px; padding-bottom: 10px; }
 .hero-status { display: inline-flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 500; }
 .hero-status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--turquoise); box-shadow: 0 0 0 4px rgba(63, 167, 160, 0.2); }
 
-.hero-street { position: relative; margin-top: clamp(40px, 6vw, 80px); color: var(--ink); }
-.hero-street .doodle--street { width: 100%; max-width: 760px; color: var(--ink); }
-.hero-street .doodle--street path[fill="currentColor"] { color: var(--marigold); }
+/* Live poster in the hero */
+.hero-card { position: relative; padding: clamp(22px, 3vw, 40px); border-radius: var(--radius); background: var(--sky); transition: background 900ms ease; }
+.hero-card-paper { padding: 7% 7% 6%; background: #f5f0e6; box-shadow: var(--shadow-print); transform: rotate(1.6deg); transition: transform 500ms var(--ease); }
+.hero-card:hover .hero-card-paper { transform: rotate(0deg) translateY(-4px); }
+.hero-card-head { display: flex; justify-content: space-between; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(29, 28, 26, 0.7); font-size: clamp(0.5rem, 0.62vw, 0.6rem); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.hero-card-city { margin: 0.18em 0 0.22em; font: italic 400 clamp(2.4rem, 3.8vw, 3.6rem)/1 var(--serif); letter-spacing: -0.02em; }
+.hero-card-street { position: relative; aspect-ratio: 1000 / 1050; overflow: hidden; background: var(--sky); cursor: pointer; }
+.hero-card-street canvas, .hero-card-street img { width: 100% !important; height: 100% !important; object-fit: cover; }
+.hero-card-swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 8px; }
+.hero-card-swatches li { height: clamp(14px, 1.6vw, 22px); background: var(--c); }
+.is-swapping .hero-card-city, .is-swapping .hero-card-swatches li { animation: swap-in 600ms var(--ease) both; }
+.is-swapping .hero-card-swatches li:nth-child(2) { animation-delay: 40ms; }
+.is-swapping .hero-card-swatches li:nth-child(3) { animation-delay: 80ms; }
+.is-swapping .hero-card-swatches li:nth-child(4) { animation-delay: 120ms; }
+.is-swapping .hero-card-swatches li:nth-child(5) { animation-delay: 160ms; }
+@keyframes swap-in { from { opacity: 0; transform: translateY(6px); } }
+.hero-card-note { position: absolute; left: -12px; bottom: -44px; display: flex; align-items: flex-end; gap: 6px; font-size: 0.85rem; }
+.hero-card-note button { padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+.hero-card-arrow { position: absolute; left: -78px; bottom: 18px; width: 74px; transform: scaleY(-1) rotate(-8deg); }
+.hero-card-arrow .doodle { color: var(--ink); }
 
 /* Poster fan: the series as a row of slightly tilted prints */
 .fan { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(8px, 1.4vw, 20px); padding-block: 12px 8px; }
@@ -532,4 +549,10 @@ em, .italic { font-style: italic; }
 
 @media (max-width: 480px) {
     .rule-header { font-size: 0.62rem; letter-spacing: 0.1em; }
+}
+
+@media (max-width: 1000px) {
+    .hero-card { max-width: 520px; margin-top: 8px; }
+    .hero-card-note { position: static; margin-top: 18px; }
+    .hero-card-arrow { display: none; }
 }
