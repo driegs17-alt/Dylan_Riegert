@@ -36,7 +36,13 @@ defaults:
   - scope: { type: work }
     values: { layout: case-study, nav: work }
   - scope: { type: prints }
-    values: { layout: print, nav: shop }
+    values:
+      layout: print
+      nav: shop
+      scripts:
+        - /assets/js/vendor/p5.min.js
+        - /assets/js/facades-street.js
+        - /assets/js/poster-build.js
 
 plugins:
   - jekyll-redirect-from
@@ -48,6 +54,7 @@ exclude:
   - Gemfile.lock
   - _source
   - docs
+  - tools
   - vendor
   - .vscode
 

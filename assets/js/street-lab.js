@@ -7,15 +7,17 @@
   var readout = document.querySelector("[data-street-readout]");
   var buttons = document.querySelectorAll(".city-switch [data-city]");
 
-  host.addEventListener("street:drawn", function (e) {
+  function update(e) {
     host.classList.remove("is-loading");
     if (readout) readout.textContent = e.detail.name + " · seed " + e.detail.seed;
     buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.city === e.detail.city)); });
-  });
+  }
+  host.addEventListener("street:start", update);
+  host.addEventListener("street:drawn", update);
   buttons.forEach(function (b) {
-    b.addEventListener("click", function () { if (window.Facades) window.Facades.city(b.dataset.city); });
+    b.addEventListener("click", function () { if (window.Facades) window.Facades.city(b.dataset.city, 2400); });
   });
   var again = document.querySelector("[data-street-new]");
-  if (again) again.addEventListener("click", function () { if (window.Facades) window.Facades.shuffle(); });
-  host.addEventListener("click", function () { if (window.Facades) window.Facades.shuffle(); });
+  if (again) again.addEventListener("click", function () { if (window.Facades) window.Facades.shuffle(2200); });
+  host.addEventListener("click", function () { if (window.Facades) window.Facades.shuffle(2200); });
 })();

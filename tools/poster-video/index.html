@@ -1,0 +1,61 @@
+<!doctype html>
+<!--
+  FAÇADES poster animation, used to render the Instagram videos.
+  Open through a local server from the repo root, e.g.
+    python3 -m http.server 4001   →   http://localhost:4001/tools/poster-video/?city=lisbon
+  render.js drives it frame by frame: window.setFrame(seconds).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FAÇADES poster animation</title>
+<style>
+  html, body { margin: 0; }
+  body { width: 1080px; height: 1350px; overflow: hidden; background: var(--bg); display: grid; place-items: center; }
+  .poster { position: relative; height: 1180px; aspect-ratio: 1056 / 1632; box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 40px 80px -30px rgba(0,0,0,.45); }
+  .poster img { display: block; width: 100%; height: 100%; }
+  #street-sketch { position: absolute; left: 5.02%; top: 17.95%; width: 89.96%; aspect-ratio: 1000 / 1050; overflow: hidden; }
+  #street-sketch canvas { width: 100% !important; height: 100% !important; }
+  .mask { position: absolute; background: #f4f0e5; transform-origin: right center; }
+  .mask--title { left: 4%; top: 5.8%; width: 92%; height: 10.2%; }
+  .mask--sw { top: 80.4%; height: 6.6%; }
+</style>
+</head>
+<body>
+  <div class="poster">
+    <img id="poster" alt="">
+    <div id="street-sketch"></div>
+    <div class="mask mask--title" id="mt"></div>
+  </div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const CITY_KEY = params.get('city') || 'charleston';
+    const SEEDS = { charleston: 1670, amsterdam: 1275, lisbon: 1755, paris: 1853, havana: 1519, jaipur: 1727 };
+    const BG = { charleston: '#E9DCC4', amsterdam: '#C9CBC2', lisbon: '#EED3A6', paris: '#CDD3D6', havana: '#A9D6D8', jaipur: '#EDC9A4' };
+    document.body.style.setProperty('--bg', BG[CITY_KEY]);
+    document.getElementById('poster').src = '../../assets/img/shop/' + CITY_KEY + '.jpg';
+    const field = document.getElementById('street-sketch');
+    field.dataset.city = CITY_KEY; field.dataset.seed = SEEDS[CITY_KEY];
+    // five swatch masks
+    const poster = document.querySelector('.poster');
+    const sw = [];
+    for (let i = 0; i < 5; i++) {
+      const m = document.createElement('div');
+      m.className = 'mask mask--sw';
+      m.style.left = (4.6 + i * 89.96 / 5) + '%'; m.style.width = (89.96 / 5 + 0.5) + '%';
+      poster.appendChild(m); sw.push(m);
+    }
+    const clamp = (v) => Math.max(0, Math.min(1, v));
+    const ease = (v) => 1 - Math.pow(1 - v, 3);
+    // Timeline (seconds): title wipes 0.2–1.0 · street builds 0.4–3.6 · swatches 3.0–4.2 · hold to the end.
+    window.setFrame = (s) => {
+      document.getElementById('mt').style.transform = 'scaleX(' + (1 - ease(clamp((s - 0.2) / 0.8))) + ')';
+      sw.forEach((m, i) => { m.style.transform = 'scaleX(' + (1 - ease(clamp((s - 3.0 - i * 0.14) / 0.5))) + ')'; });
+      if (window.Facades) window.Facades.frame(clamp((s - 0.4) / 3.2));
+    };
+    window.addEventListener('load', () => setTimeout(() => { window.setFrame(0); window.READY = true; }, 300));
+  </script>
+  <script src="../../assets/js/vendor/p5.min.js"></script>
+  <script src="../../assets/js/facades-street.js"></script>
+</body>
+</html>

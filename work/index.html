@@ -15,9 +15,9 @@ redirect_from:
     <p class="lede">Brand systems, campaigns, posters and packaging. Each project starts with a communication problem and ends with a visual system built to solve it.</p>
   </header>
 
-  <nav class="work-index" aria-label="Project index">
+  <nav class="work-index" aria-label="Project index" data-work-index>
     {%- for w in work %}
-    <a href="{{ w.url | relative_url }}">
+    <a href="{{ w.url | relative_url }}" data-preview="{{ w.thumb | relative_url }}" style="--tint: {{ w.tint }};">
       <span class="num">{{ w.number }}</span>
       <span class="title">{{ w.title }}</span>
       <span class="tag-text">{{ w.discipline }}</span>
@@ -26,6 +26,7 @@ redirect_from:
     </a>
     {%- endfor %}
   </nav>
+  <div class="work-preview" data-work-preview aria-hidden="true"><img alt=""></div>
 
   <div class="projects section">
     {%- for w in work %}

@@ -556,3 +556,111 @@ em, .italic { font-style: italic; }
     .hero-card-note { position: static; margin-top: 18px; }
     .hero-card-arrow { display: none; }
 }
+
+/* Live poster on product pages: the canvas sits exactly over the printed street */
+.poster-live { position: relative; box-shadow: var(--shadow-print); }
+.poster-live img { box-shadow: none; }
+.product-stage .poster-live img { box-shadow: none; }
+.poster-live-field { position: absolute; left: 5.02%; top: 17.95%; width: 89.96%; aspect-ratio: 1000 / 1050; overflow: hidden; opacity: 0; }
+.poster-live-field.is-ready { opacity: 1; }
+.poster-live-field canvas { width: 100% !important; height: 100% !important; }
+.product-stage { position: relative; }
+.replay { position: absolute; right: 16px; bottom: 14px; padding: 6px 12px; border: 0; border-radius: 999px; background: rgba(245, 240, 230, 0.85); font-size: 0.78rem; font-weight: 500; backdrop-filter: blur(6px); }
+.replay:hover { background: var(--card); }
+
+/* ==========================================================================
+   10. Label craft: ornaments, seal, marquee, dark bands
+   Inspired by the engraved frames and small-caps triplets of old Italian
+   liqueur labels. Used sparingly, as finishing details.
+   ========================================================================== */
+
+:root {
+    --espresso: #2b201b;
+    --cocoa: #4a342c;
+    --copper: #c27a4a;
+    --sage: #c9d3bf;
+    --cream: #f4efe4;
+}
+
+/* Double rule with a dotted line between: the label border */
+.ornament { height: 9px; border-block: 1px solid currentColor; background: radial-gradient(circle, currentColor 0.9px, transparent 1.3px) 0 50% / 7px 7px repeat-x; opacity: 0.55; }
+
+/* Small-caps triplet between diamonds */
+.triplet { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+.triplet span + span::before { content: "◆"; margin-right: 14px; font-size: 0.5rem; vertical-align: 0.2em; color: var(--copper); }
+
+/* Rotating seal */
+.seal { width: var(--seal, 132px); aspect-ratio: 1; color: inherit; }
+.seal svg { width: 100%; height: 100%; overflow: visible; }
+.seal-ring { fill: none; stroke: currentColor; stroke-width: 1; opacity: 0.6; }
+.seal text { fill: currentColor; font: 600 11.5px/1 var(--sans); letter-spacing: 0.18em; }
+.seal-spin { transform-origin: 100px 100px; animation: seal-spin 36s linear infinite; }
+.seal-core .doodle { color: currentColor; }
+@keyframes seal-spin { to { transform: rotate(360deg); } }
+
+/* City marquee */
+.marquee { overflow: hidden; border-block: 1px solid var(--line-strong); padding-block: 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee ul { display: flex; gap: 48px; padding-right: 48px; }
+.marquee li { display: inline-flex; align-items: baseline; gap: 12px; white-space: nowrap; }
+.marquee i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); align-self: center; }
+.marquee-city { font: italic 400 1.8rem/1 var(--serif); }
+.marquee-coords { color: var(--muted); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; font-variant-numeric: tabular-nums; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Espresso band (home shop + footer) */
+.band-dark { --ink: var(--cream); --muted: rgba(244, 239, 228, 0.66); --line: rgba(244, 239, 228, 0.16); --line-strong: rgba(244, 239, 228, 0.5); --accent: var(--copper); background: var(--espresso); color: var(--cream); }
+.band-dark .button { background: var(--cream); border-color: var(--cream); color: var(--espresso); }
+.band-dark .button:hover { background: var(--copper); border-color: var(--copper); color: var(--cream); }
+.band-dark .button--ghost { background: transparent; color: var(--cream); }
+.band-dark .doodle { color: var(--copper); }
+
+.home-shop.band-dark { padding: clamp(48px, 7vw, 104px) clamp(28px, 6vw, 88px); border-radius: 6px; }
+.home-shop.band-dark .eyebrow { color: var(--copper); }
+.home-shop.band-dark .home-shop-head p { color: var(--muted); }
+.home-shop .seal { position: absolute; top: clamp(24px, 4vw, 56px); right: clamp(24px, 4vw, 56px); --seal: clamp(96px, 11vw, 148px); color: var(--copper); }
+.home-shop.band-dark .fan img { box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.75); }
+
+/* Footer becomes the espresso label at the bottom of every page */
+.site-footer { width: 100%; max-width: none; margin-top: var(--section); padding: 0; }
+.site-footer > div { width: min(100%, var(--site-width)); margin-inline: auto; padding-inline: var(--gutter); }
+.site-footer.band-dark .footer-cta { border-top: 0; }
+.site-footer .footer-meta { padding-bottom: 32px; }
+.footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding-top: clamp(48px, 7vw, 96px); }
+.footer-top .seal { --seal: clamp(90px, 9vw, 128px); color: var(--copper); flex: none; }
+
+/* Sticky header: solid on scroll, hides going down, returns going up */
+.site-header { position: sticky; top: 0; z-index: 30; transition: transform 320ms var(--ease), background 240ms ease, box-shadow 240ms ease; }
+.site-header.is-scrolled { background: rgba(244, 239, 228, 0.86); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 var(--line); }
+.site-header.is-hidden { transform: translateY(-100%); }
+.theme-stdwytk .site-header.is-scrolled { background: rgba(15, 23, 20, 0.86); }
+
+/* Work index: preview image follows the cursor */
+.work-preview { position: fixed; z-index: 20; top: 0; left: 0; width: 300px; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: var(--tint, var(--paper-2)); box-shadow: var(--shadow-print); pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(0.92); transition: opacity 200ms ease, transform 260ms var(--ease); }
+.work-preview.is-on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.work-preview img { width: 100%; height: 100%; object-fit: cover; }
+@media (hover: none) { .work-preview { display: none; } }
+
+/* Shop cards as labels */
+.print-card-media { box-shadow: inset 0 0 0 1px rgba(29, 28, 26, 0.06); }
+.print-card-media::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(29, 28, 26, 0.18); border-radius: 2px; pointer-events: none; }
+.print-no { position: absolute; right: 14px; bottom: 14px; z-index: 1; padding: 4px 9px; border: 1px solid rgba(29, 28, 26, 0.5); border-radius: 3px; background: rgba(244, 239, 228, 0.75); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; }
+.shop-hero .seal { --seal: clamp(110px, 12vw, 160px); color: var(--terracotta); }
+
+/* Mobile buy bar on product pages */
+.buy-bar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 25; display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 18px; border-radius: 999px; background: var(--espresso); color: var(--cream); box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5); transform: translateY(140%); transition: transform 320ms var(--ease); }
+.buy-bar.is-on { transform: none; }
+.buy-bar strong { font: italic 400 1.3rem/1 var(--serif); }
+.buy-bar .button { min-height: 42px; padding: 0 18px; background: var(--cream); color: var(--espresso); border-color: var(--cream); }
+@media (max-width: 1000px) { .buy-bar { display: flex; } }
+
+/* Page transitions (supported browsers only) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 280ms; }
+
+@media (prefers-reduced-motion: reduce) {
+    .seal-spin, .marquee-track { animation: none; }
+    @view-transition { navigation: none; }
+}
+.site-footer .footer-meta { border-top: 0; padding-top: 0; }

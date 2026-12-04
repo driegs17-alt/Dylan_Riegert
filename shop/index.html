@@ -11,9 +11,10 @@ image: /assets/img/facades/mockup-wall.jpg
     <p class="rule-header"><span>The shop</span><span>Series 01</span><span>{{ prints.size }} prints</span></p>
     <div class="shop-hero-grid">
       <h1 class="display">FAÇADES{% include doodles/sun.svg %}</h1>
-      <div>
+      <div style="display: grid; gap: 24px; justify-items: start;">
         <p class="lede">Six cities and the colors they are built from. Each street is drawn by code from its city’s own rules, then printed to order just for you.</p>
-        <p style="margin-top: 20px;"><a class="text-link" href="{{ '/work/facades/' | relative_url }}">How they were made →</a></p>
+        <p><a class="text-link" href="{{ '/work/facades/' | relative_url }}">How they were made →</a></p>
+        <p class="triplet" style="color: var(--muted);"><span>Generative</span><span>Archival</span><span>Made to order</span></p>
       </div>
     </div>
   </header>

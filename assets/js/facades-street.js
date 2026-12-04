@@ -59,41 +59,73 @@ const CITIES = {
 };
 const ORDER = Object.keys(CITIES);
 
+// ---------- animation ----------
+// T runs 0 → 1 while a street "builds": the sun rises, then the houses come up
+// out of the street one by one. At T = 1 the frame is identical to the print.
+let T = 1, ANIM = null, BUF = null;
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const easeOut = (v) => 1 - Math.pow(1 - v, 3);
+const easeBack = (v) => { const c = 1.25; return 1 + (c + 1) * Math.pow(v - 1, 3) + c * Math.pow(v - 1, 2); };
+
+function host() { return document.getElementById('street-sketch'); }
+
 function setup() {
-  const host = document.getElementById('street-sketch');
-  if (host && host.dataset.city) CITY = host.dataset.city;
-  if (host && host.dataset.seed) SEED = +host.dataset.seed;
+  const h = host();
+  if (h && h.dataset.city) CITY = h.dataset.city;
+  if (h && h.dataset.seed) SEED = +h.dataset.seed;
   pixelDensity(Math.min(2, window.devicePixelRatio || 1));
-  const w = host ? host.clientWidth : 600;
+  const w = h ? h.clientWidth : 600;
   const cnv = createCanvas(w, w * FH / FW);
-  if (host) cnv.parent(host);
+  if (h) cnv.parent(h);
   cnv.elt.setAttribute('role', 'img');
   noLoop();
-}
-function draw() {
-  const g = renderAt(width / FW * pixelDensity());
-  image(g, 0, 0, width, height); g.remove();
-  const host = document.getElementById('street-sketch');
-  if (host) {
-    host.querySelector('canvas').setAttribute('aria-label', 'Generated street of ' + C.name + ', seed ' + SEED);
-    host.dispatchEvent(new CustomEvent('street:drawn', { bubbles: true, detail: { city: CITY, name: C.name, no: C.no, coords: C.coords, sky: C.sky, palette: C.palette, seed: SEED } }));
-  }
-}
-function windowResized() {
-  const host = document.getElementById('street-sketch');
-  if (!host || Math.abs(host.clientWidth - width) < 2) return;
-  resizeCanvas(host.clientWidth, host.clientWidth * FH / FW); redraw();
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (h && h.dataset.animate === 'load' && !reduced) startAnim(+h.dataset.duration || 2600);
 }
 
-function renderAt(S) {
+function detail() {
+  return { city: CITY, name: C.name, no: C.no, coords: C.coords, sky: C.sky, palette: C.palette, seed: SEED };
+}
+
+function startAnim(ms) {
   C = CITIES[CITY];
-  const g = createGraphics(FW * S, FH * S); g.pixelDensity(1);
+  ANIM = { start: millis(), ms: ms || 2600 };
+  T = 0; loop();
+  const h = host();
+  if (h) h.dispatchEvent(new CustomEvent('street:start', { bubbles: true, detail: detail() }));
+}
+
+function draw() {
+  if (ANIM) {
+    T = clamp01((millis() - ANIM.start) / ANIM.ms);
+    if (T >= 1) { ANIM = null; noLoop(); }
+  }
+  const g = renderAt(width / FW * pixelDensity(), T);
+  image(g, 0, 0, width, height);
+  const h = host();
+  if (h && T >= 1) {
+    h.querySelector('canvas').setAttribute('aria-label', 'Generated street of ' + C.name + ', seed ' + SEED);
+    h.dispatchEvent(new CustomEvent('street:drawn', { bubbles: true, detail: detail() }));
+  }
+}
+
+function windowResized() {
+  const h = host();
+  if (!h || Math.abs(h.clientWidth - width) < 2) return;
+  resizeCanvas(h.clientWidth, h.clientWidth * FH / FW); redraw();
+}
+
+function renderAt(S, t = 1) {
+  C = CITIES[CITY];
+  const W = Math.round(FW * S), H = Math.round(FH * S);
+  if (!BUF || BUF.width !== W || BUF.height !== H) { if (BUF) BUF.remove(); BUF = createGraphics(W, H); BUF.pixelDensity(1); }
+  const g = BUF;
   randomSeed(SEED); noiseSeed(SEED);
   g.push(); g.scale(S); g.noStroke();
   g.background(C.sky);
-  street(g);
+  street(g, t);
   g.pop();
-  grain(g);
+  if (t >= 1) grain(g);
   return g;
 }
 
@@ -105,9 +137,11 @@ function shade(hex, k) {            // k<0 darker, k>0 lighter
 }
 
 // ---------- the street ----------
-function street(g) {
-  // the sun: the one shared motif of the series
-  g.fill(C.sun); g.circle(random(0.18, 0.82) * FW, random(150, 260), random(150, 210));
+function street(g, t = 1) {
+  // the sun: the one shared motif of the series. While building, it rises from behind the street.
+  const sx = random(0.18, 0.82) * FW, sy = random(150, 260), sd = random(150, 210);
+  const sunT = easeOut(clamp01(t / 0.55));
+  g.fill(C.sun); g.circle(sx, sy + (1 - sunT) * (GY - sy + sd), sd);
   const gen = { charleston: charlestonHouse, amsterdam: amsterdamHouse, lisbon: lisbonHouse, paris: parisBlock, havana: havanaHouse, jaipur: jaipurHouse }[CITY];
   const widths = { charleston: [170, 240], amsterdam: [120, 165], lisbon: [170, 230], paris: [330, 420], havana: [190, 260], jaipur: [220, 300] }[CITY];
   // lay out houses edge to edge, then scale the row to fit exactly
@@ -115,7 +149,14 @@ function street(g) {
   while (tot < FW) { const w = random(...widths); ws.push(w); tot += w; }
   const k = FW / tot;
   let x = 0;
-  for (let i = 0; i < ws.length; i++) { const w = ws[i] * k; gen(g, x, w, i); x += w; }
+  for (let i = 0; i < ws.length; i++) {
+    const w = ws[i] * k;
+    const local = clamp01((t - 0.12 - i * (0.5 / ws.length)) / 0.42);   // each house starts a beat after the last
+    // Houses not yet started are drawn below the frame, so random() is called the same way every frame.
+    const lift = local > 0 ? (1 - easeBack(local)) * (GY + 60) : FH * 2;
+    if (lift) { g.push(); g.translate(0, lift); gen(g, x, w, i); g.pop(); } else gen(g, x, w, i);
+    x += w;
+  }
   ground(g);
 }
 
@@ -397,6 +438,9 @@ function grain(g) {
 }
 
 window.Facades = {
-  city(name) { if (CITIES[name]) { CITY = name; redraw(); } },
-  shuffle() { SEED = Math.floor(Math.random() * 10000); redraw(); }
+  city(name, animate) { if (CITIES[name]) { CITY = name; animate ? startAnim(animate) : redraw(); } },
+  shuffle(animate) { SEED = Math.floor(Math.random() * 10000); animate ? startAnim(animate) : redraw(); },
+  build(ms) { startAnim(ms); },
+  // For video export: draw one frame at a given progress.
+  frame(t) { ANIM = null; noLoop(); T = clamp01(t); redraw(); }
 };

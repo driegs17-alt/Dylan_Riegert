@@ -11,7 +11,7 @@
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var timer = null, i = 0;
 
-  host.addEventListener("street:drawn", function (e) {
+  function update(e) {
     var d = e.detail;
     var fallback = q(".hero-card-fallback");
     if (fallback) fallback.remove();
@@ -21,18 +21,20 @@
     q("[data-hc-coords]").textContent = d.coords;
     q("[data-hc-swatches]").innerHTML = d.palette.map(function (c) { return '<li style="--c:' + c[1] + '"></li>'; }).join("");
     card.classList.remove("is-swapping"); void card.offsetWidth; card.classList.add("is-swapping");
-  });
+  }
+  host.addEventListener("street:start", update);
+  host.addEventListener("street:drawn", function (e) { if (q("[data-hc-city]").textContent !== e.detail.name) update(e); });
 
   function next() {
     if (!window.Facades) return;
     i = (i + 1) % ORDER.length;
-    window.Facades.city(ORDER[i]);
+    window.Facades.city(ORDER[i], 2400);
   }
   function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
-  function startAuto() { if (!reduced && !timer) timer = setInterval(next, 4200); }
+  function startAuto() { if (!reduced && !timer) timer = setInterval(next, 5600); }
 
   // Click the street or the button: new street in the current city, and stop cycling.
-  function shuffle() { stopAuto(); if (window.Facades) window.Facades.shuffle(); }
+  function shuffle() { stopAuto(); if (window.Facades) window.Facades.shuffle(2200); }
   host.addEventListener("click", shuffle);
   var btn = q("[data-hc-new]");
   if (btn) btn.addEventListener("click", shuffle);

@@ -1,0 +1,12 @@
+{%- assign prints = site.prints | sort: "order" -%}
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {%- for round in (1..2) %}
+    <ul>
+      {%- for p in prints %}
+      <li><i style="--c: {{ p.sun }};"></i><span class="marquee-city">{{ p.title }}</span><span class="marquee-coords">{{ p.coords }}</span></li>
+      {%- endfor %}
+    </ul>
+    {%- endfor %}
+  </div>
+</div>
