@@ -1,0 +1,32 @@
+---
+layout: default
+title: Contact
+nav: contact
+description: Contact Dylan Riegert, graphic designer in Athens, Georgia, about design roles, freelance projects or print orders.
+redirect_from:
+  - /contact.html
+---
+<div class="wrap">
+  <header class="page-head">
+    <p class="rule-header"><span>Contact</span><span>{{ site.location }}</span><span>Replies within 2 days</span></p>
+    <h1 class="display" style="margin-top: clamp(24px, 4vw, 56px);">Say <span class="scribble">hello{% include doodles/circle.svg %}</span>.</h1>
+  </header>
+
+  <div class="contact-grid">
+    <div>
+      <p class="eyebrow">The fastest way to reach me</p>
+      <a class="contact-big" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <p style="margin-top: 14px;"><button class="copy-btn" type="button" data-copy="{{ site.email }}">Copy email address</button></p>
+      <p class="lede" style="margin-top: 40px;">Hiring for a design role? Have a project, an event or a brand that needs a visual system? Send a short note with what you need and when, and I’ll get back to you.</p>
+    </div>
+    <ul class="contact-list">
+      <li><span>Email</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+      <li><span>Instagram</span><a href="https://www.instagram.com/{{ site.instagram }}/" rel="noopener">@{{ site.instagram }}</a></li>
+      {%- if site.linkedin != "" %}
+      <li><span>LinkedIn</span><a href="{{ site.linkedin }}" rel="noopener">Profile</a></li>
+      {%- endif %}
+      <li><span>Résumé</span><a href="{{ '/about/#resume' | relative_url }}">About &amp; résumé</a></li>
+      <li><span>Print orders</span><a href="{{ '/shop/info/' | relative_url }}">Shipping &amp; returns</a></li>
+    </ul>
+  </div>
+</div>

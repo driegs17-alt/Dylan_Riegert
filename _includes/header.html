@@ -1,0 +1,18 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav">
+  <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="Dylan Riegert, home">
+    {% include doodles/house.svg %}
+    <span>Dylan Riegert</span>
+  </a>
+  <nav aria-label="Primary">
+    <ul class="nav-links">
+      <li><a href="{{ '/work/' | relative_url }}"{% if page.nav == 'work' %} class="active" aria-current="page"{% endif %}>Work</a></li>
+      <li><a href="{{ '/shop/' | relative_url }}"{% if page.nav == 'shop' %} class="active" aria-current="page"{% endif %}>Shop</a></li>
+      <li><a href="{{ '/about/' | relative_url }}"{% if page.nav == 'about' %} class="active" aria-current="page"{% endif %}>About</a></li>
+      <li><a href="{{ '/contact/' | relative_url }}"{% if page.nav == 'contact' %} class="active" aria-current="page"{% endif %}>Contact</a></li>
+      {%- if site.shop.status != "closed" %}
+      <li><button class="cart-toggle" type="button" data-cart-open aria-controls="cart" aria-expanded="false">Cart <span class="cart-count" data-cart-count>0</span></button></li>
+      {%- endif %}
+    </ul>
+  </nav>
+</header>

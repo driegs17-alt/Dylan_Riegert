@@ -1,0 +1,25 @@
+{%- assign page_title = page.title | default: site.title -%}
+{%- if page.title and page.url != "/" -%}{%- assign full_title = page.title | append: " — " | append: site.title -%}{%- else -%}{%- assign full_title = site.title | append: " — Graphic Designer" -%}{%- endif -%}
+{%- assign description = page.description | default: site.description | strip_html | normalize_whitespace -%}
+{%- assign share_image = page.image | default: "/assets/img/share.jpg" -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ full_title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="{% if page.collection == 'prints' %}product{% else %}website{% endif %}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ full_title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ share_image | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4EFE4">
+<link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preload" href="{{ '/assets/fonts/instrument-serif-italic.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/inter-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+{%- for sheet in page.styles %}
+<link rel="stylesheet" href="{{ sheet | relative_url }}">
+{%- endfor %}
+<script>document.documentElement.classList.add("js");</script>

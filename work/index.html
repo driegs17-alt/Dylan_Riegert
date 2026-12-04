@@ -1,0 +1,44 @@
+---
+layout: default
+title: Work
+nav: work
+description: "Selected projects by Dylan Riegert, graphic designer: brand identity, generative poster series, information design, campaigns and music posters."
+redirect_from:
+  - /case-studies.html
+  - /works.html
+---
+{%- assign work = site.work | sort: "order" -%}
+<div class="wrap">
+  <header class="page-head">
+    <p class="rule-header"><span>Work</span><span>{{ work.size }} projects</span><span>2023–{{ site.time | date: "%Y" }}</span></p>
+    <h1 class="display" style="margin-top: clamp(24px, 4vw, 56px);">Selected <span class="scribble">work{% include doodles/underline.svg %}</span></h1>
+    <p class="lede">Brand systems, campaigns, posters and packaging. Each project starts with a communication problem and ends with a visual system built to solve it.</p>
+  </header>
+
+  <nav class="work-index" aria-label="Project index">
+    {%- for w in work %}
+    <a href="{{ w.url | relative_url }}">
+      <span class="num">{{ w.number }}</span>
+      <span class="title">{{ w.title }}</span>
+      <span class="tag-text">{{ w.discipline }}</span>
+      <span class="year">{{ w.year }}</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    {%- endfor %}
+  </nav>
+
+  <div class="projects section">
+    {%- for w in work %}
+    <a class="project reveal" href="{{ w.url | relative_url }}" style="--tint: {{ w.tint }};">
+      <div class="project-media{% if w.thumb_contain %} project-media--contain{% endif %}">
+        <img src="{{ w.thumb | relative_url }}" width="{{ w.thumb_w }}" height="{{ w.thumb_h }}" alt="" loading="lazy">
+      </div>
+      <div class="project-text">
+        <h3>{{ w.title }}</h3>
+        <span class="project-year">{{ w.year }}</span>
+        <p>{{ w.summary }}</p>
+      </div>
+    </a>
+    {%- endfor %}
+  </div>
+</div>

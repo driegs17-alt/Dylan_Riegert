@@ -1,0 +1,55 @@
+# Site settings. GitHub Pages builds this with Jekyll on every push.
+title: Dylan Riegert
+description: Graphic designer in Athens, Georgia, making brand identities, posters and visual systems. Shop the FAÇADES city poster series.
+author: Dylan Riegert
+email: driegs17@icloud.com
+location: Athens, Georgia
+instagram: dylan.riegertt
+linkedin: ""        # e.g. https://www.linkedin.com/in/your-name
+
+# While the site lives at driegs17-alt.github.io/Dylan_Riegert, keep this.
+# When a custom domain is connected, set baseurl to "" and url to the domain.
+url: https://driegs17-alt.github.io
+baseurl: /Dylan_Riegert
+
+# Shop ------------------------------------------------------------------------
+# status: preview  -> cart works, checkout shows "opening soon"
+#         live     -> checkout goes to Shopify (needs the two values below)
+#         closed   -> buy buttons hidden, prints shown as "coming soon"
+shop:
+  status: preview
+  currency: USD
+  shopify_domain: ""             # e.g. your-store.myshopify.com
+  storefront_token: ""           # public Storefront API token (safe to publish)
+  api_version: "2026-10"
+
+# Build -----------------------------------------------------------------------
+collections:
+  work:
+    output: true
+    permalink: /work/:name/
+  prints:
+    output: true
+    permalink: /shop/:name/
+
+defaults:
+  - scope: { type: work }
+    values: { layout: case-study, nav: work }
+  - scope: { type: prints }
+    values: { layout: print, nav: shop }
+
+plugins:
+  - jekyll-redirect-from
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - _source
+  - docs
+  - vendor
+  - .vscode
+
+# GitHub Pages applies a default theme unless told not to.
+theme: null
