@@ -13,11 +13,11 @@ layout: default
   <div class="product">
     <div class="product-gallery">
       <div class="product-stage">
-        <div class="poster-live">
+        <div class="poster-live" data-loupe="{{ '/assets/img/shop/' | append: page.city | append: '-large.jpg' | relative_url }}">
           <img src="{{ page.image | relative_url }}" width="1056" height="1632" alt="FAÇADES No. {{ page.number }}, {{ page.title }}: a generated street of {{ page.title }} houses under a {{ page.title }} sun, with the city’s five-color palette below.">
           <div class="poster-live-field" id="street-sketch" data-city="{{ page.city }}" data-seed="{{ page.seed }}" data-animate="load" data-duration="2800" aria-hidden="true"></div>
         </div>
-        <button class="replay" type="button" data-replay>Watch it build again ↻</button>
+        <p class="stage-actions"><button class="replay" type="button" data-replay>Watch it build again ↻</button><span class="loupe-hint">Hover the poster to see the print up close</span></p>
       </div>
       <div class="product-thumbs">
         <img src="{{ '/assets/img/shop/' | append: page.city | append: '-detail.jpg' | relative_url }}" width="1000" height="1236" loading="lazy" alt="Close-up of the {{ page.title }} houses on the poster.">

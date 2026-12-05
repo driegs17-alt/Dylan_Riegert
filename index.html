@@ -4,6 +4,7 @@ scripts:
   - /assets/js/vendor/p5.min.js
   - /assets/js/facades-street.js
   - /assets/js/hero-street.js
+  - /assets/js/story.js
 description: Dylan Riegert is a graphic designer in Athens, Georgia, making brand identities, posters, information design and generative systems. Open to design roles.
 ---
 {%- assign work = site.work | sort: "order" -%}
@@ -78,10 +79,30 @@ description: Dylan Riegert is a graphic designer in Athens, Georgia, making bran
         <a class="button" href="{{ '/shop/' | relative_url }}">Shop all six, ${{ prints[0].variants[0].price }} each</a>
       </div>
     </div>
-    <div class="fan">
-      {%- for p in prints %}
-      <a href="{{ p.url | relative_url }}" aria-label="{{ p.title }} poster"><img src="{{ '/assets/img/shop/' | append: p.city | append: '-thumb.jpg' | relative_url }}" width="528" height="816" alt=""></a>
-      {%- endfor %}
+    <div class="story" data-story>
+      <div class="story-stage" aria-hidden="true">
+        <div class="story-frame">
+          {%- for p in prints %}
+          <img class="story-img{% if forloop.first %} is-on{% endif %}" data-story-img="{{ p.city }}" src="{{ '/assets/img/shop/' | append: p.city | append: '.jpg' | relative_url }}" width="1056" height="1632" alt=""{% unless forloop.first %} loading="lazy"{% endunless %}>
+          {%- endfor %}
+        </div>
+        <p class="story-count"><span data-story-no>01</span><span>/ 06</span></p>
+      </div>
+      <ol class="story-steps">
+        {%- for p in prints %}
+        <li class="story-step{% if forloop.first %} is-on{% endif %}" data-story-step="{{ p.city }}" data-no="{{ p.number }}">
+          <img class="story-thumb" src="{{ '/assets/img/shop/' | append: p.city | append: '-thumb.jpg' | relative_url }}" width="528" height="816" alt="" loading="lazy">
+          <p class="story-meta"><span>No. {{ p.number }}</span><span>{{ p.coords }}</span></p>
+          <h3 class="story-city">{{ p.title }}</h3>
+          <p class="story-note">{{ p.note }}</p>
+          <ul class="story-palette" aria-label="{{ p.title }} palette">
+            {%- for c in p.palette %}<li style="--c: {{ c.hex }};"><span>{{ c.name }}</span></li>{% endfor %}
+          </ul>
+          <p class="story-seed">Seed {{ p.seed }}: {{ p.seed_note }}.</p>
+          <a class="button button--ghost" href="{{ p.url | relative_url }}">{{ p.title }} print, ${{ p.variants[0].price }}</a>
+        </li>
+        {%- endfor %}
+      </ol>
     </div>
   </div>
 </section>

@@ -86,3 +86,11 @@
   }).observe(btn);
   bar.querySelector("[data-buy-bar-add]").addEventListener("click", function () { btn.click(); });
 })();
+
+// Before / after sliders
+document.querySelectorAll("[data-compare]").forEach(function (el) {
+  var input = el.querySelector("input");
+  if (!input) return;
+  var set = function () { el.style.setProperty("--pos", input.value + "%"); };
+  input.addEventListener("input", set); set();
+});
