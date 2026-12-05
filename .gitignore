@@ -4,3 +4,12 @@
 # Editor
 .vscode/*
 !.vscode/settings.json
+
+# Jekyll (local preview only; GitHub Pages builds the site itself)
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+vendor/
+.bundle/
+Gemfile.lock

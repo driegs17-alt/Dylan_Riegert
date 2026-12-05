@@ -1,0 +1,142 @@
+---
+title: FAÇADES
+title_html: "FAÇADES: six cities and the <em>colors</em> they are built from"
+order: 1
+number: "01"
+discipline: Generative identity · Poster series
+year: 2026
+summary: A poster series and identity drawn entirely by code. One p5.js system builds a street for each of six cities. The layout never changes; each city brings its own architecture and a five-color palette taken from the place.
+description: "FAÇADES, a generative poster series and identity by Dylan Riegert, made with p5.js. Six cities, six streets, one system. Prints available in the shop."
+thumb: /assets/img/facades/mockup-wall.jpg
+thumb_w: 1920
+thumb_h: 1080
+tint: "#e9e2d2"
+image: /assets/img/facades/mockup-wall.jpg
+hero: /assets/img/facades/mockup-wall.jpg
+hero_alt: The six FAÇADES posters, Charleston to Jaipur, framed in a row on a wall.
+hero_w: 1920
+hero_h: 1080
+featured: true
+meta:
+  - { label: Context, value: "ARGD 4190 final, University of Georgia" }
+  - { label: Tools, value: "p5.js, Instrument Serif, Inter" }
+  - { label: Deliverables, value: "Six 11 × 17 posters, identity system, mockups" }
+  - { label: Year, value: "2026" }
+scripts:
+  - /assets/js/vendor/p5.min.js
+  - /assets/js/facades-street.js
+  - /assets/js/street-lab.js
+---
+
+<div class="case-story reveal">
+  <section>
+    <h2>Idea</h2>
+    <p>Every city has a street you could recognize from its windows alone. FAÇADES asks whether a single set of rules can draw six of them, and still make each one feel like the place.</p>
+  </section>
+  <section>
+    <h2>System</h2>
+    <p>Each city is a grammar: how wide its houses are, how many floors, the shape of its roofs and windows, what the street is paved with. Code rolls every house from those rules, so each seed is a new street that still belongs to its city.</p>
+  </section>
+  <section>
+    <h2>Outcome</h2>
+    <p>Six posters that hang as one family: a fixed header with coordinates, the city in Instrument Serif Italic, the street, and a swatch strip that is the real key to every color in the image.</p>
+  </section>
+</div>
+
+<section class="case-block" aria-labelledby="lab-title">
+  <div class="case-block-head">
+    <h2 class="h-lg" id="lab-title">Draw a street <span class="scribble">yourself{% include doodles/underline.svg %}</span></h2>
+    <p>This is the actual sketch behind the posters, running live. Pick a city and press “New street”. Every street is new, but the rules stay the same.</p>
+  </div>
+  <div class="street-lab">
+    <div class="street-frame is-loading" id="street-sketch" data-city="charleston" data-seed="1670" data-animate="load"></div>
+    <div class="street-controls">
+      <div class="city-switch" role="group" aria-label="City">
+        <button type="button" data-city="charleston" aria-pressed="true">Charleston</button>
+        <button type="button" data-city="amsterdam" aria-pressed="false">Amsterdam</button>
+        <button type="button" data-city="lisbon" aria-pressed="false">Lisbon</button>
+        <button type="button" data-city="paris" aria-pressed="false">Paris</button>
+        <button type="button" data-city="havana" aria-pressed="false">Havana</button>
+        <button type="button" data-city="jaipur" aria-pressed="false">Jaipur</button>
+      </div>
+      <button class="button" type="button" data-street-new>New street ↻</button>
+      <p class="street-readout" data-street-readout aria-live="polite">Charleston · seed 1670</p>
+      <p class="lede" style="font-size: 1rem;">The printed posters use a seed from each city’s history: Charleston 1670, Amsterdam 1275, Lisbon 1755, Paris 1853, Havana 1519, Jaipur 1727.</p>
+    </div>
+  </div>
+</section>
+
+<section class="case-block reveal" aria-labelledby="series-title">
+  <div class="case-block-head">
+    <h2 class="h-lg" id="series-title">The series</h2>
+    <p>Same layout, same type, same sun. Only the grammar and the palette change.</p>
+  </div>
+  <div class="gallery gallery--6">
+    {%- assign prints = site.prints | sort: "order" -%}
+    {%- for p in prints %}
+    <a href="{{ p.url | relative_url }}"><img class="print-shadow" src="{{ '/assets/img/shop/' | append: p.city | append: '-thumb.jpg' | relative_url }}" width="528" height="816" loading="lazy" alt="FAÇADES No. {{ p.number }}, {{ p.title }}"></a>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="case-block reveal" aria-labelledby="process-title">
+  <div class="case-block-head">
+    <h2 class="h-lg" id="process-title">Process</h2>
+    <p>The window grammar started in an earlier direction, Open Windows, a single generated building whose lit windows spelled a word. It felt like a gimmick. Pulling back to the whole street, and letting each city set the rules, made the idea about place instead. The first pass below is all six grammars before type, palettes and texture were tuned.</p>
+  </div>
+  <img src="{{ '/assets/img/facades/first-pass.jpg' | relative_url }}" width="2000" height="1400" loading="lazy" alt="First pass: six untitled streets, one per city, in a two-by-three grid.">
+  <div class="compare-wrap">
+    <div>
+      <h3 class="h-md">From flat to finished</h3>
+      <p class="case-note" style="margin-top: 14px;">The first printed version was all flat shapes. It read as a diagram of a street, not a place. For the second version I rebuilt every grammar around one light source and real materials. Drag the slider to compare them.</p>
+      <ul class="case-note">
+        <li><strong>Light.</strong> The sun sets the light for the whole street, so every sill, cornice, shutter and railing casts a shadow away from it.</li>
+        <li><strong>Material.</strong> The walls get plaster, brick, ashlar and azulejo textures, and the glass gets reflections and curtains.</li>
+        <li><strong>Place.</strong> Each city gets a landmark in the haze behind it (St. Michael’s, the Westerkerk, the castle, the Tower, the Capitolio, Nahargarh) and its own street life in front.</li>
+      </ul>
+    </div>
+    <figure class="compare" data-compare>
+      <img src="{{ '/assets/img/facades/charleston-v2.jpg' | relative_url }}" width="1200" height="1260" loading="lazy" alt="Final version of the Charleston street, with light, texture and street life.">
+      <img class="compare-top" src="{{ '/assets/img/facades/charleston-v1.jpg' | relative_url }}" width="1200" height="1260" loading="lazy" alt="First version of the Charleston street in flat shapes.">
+      <input type="range" min="0" max="100" value="50" aria-label="Compare the first version (left) with the final version (right)">
+      <span class="compare-handle" aria-hidden="true"></span>
+      <p class="compare-labels" aria-hidden="true"><span>Version 1</span><span>Final</span></p>
+    </figure>
+  </div>
+</section>
+
+<section class="case-block reveal" aria-labelledby="mockups-title">
+  <div class="case-block-head">
+    <h2 class="h-lg" id="mockups-title">Beyond the poster</h2>
+    <p>The system holds at any size: a canvas tote with one city per bag, and a postcard set of all six.</p>
+  </div>
+  <div class="gallery gallery--2">
+    <img src="{{ '/assets/img/facades/mockup-tote.jpg' | relative_url }}" width="1920" height="1080" loading="lazy" alt="Canvas tote printed with the Charleston street and city name.">
+    <img src="{{ '/assets/img/facades/mockup-cards.jpg' | relative_url }}" width="1920" height="1080" loading="lazy" alt="Postcard set of all six cities on a coral background.">
+  </div>
+</section>
+
+<section class="case-block reveal" aria-labelledby="buy-title">
+  <div class="home-shop" style="background: var(--moss);">
+    {% include doodles/sun.svg %}
+    <div class="home-shop-head" style="margin-bottom: 0;">
+      <div>
+        <p class="eyebrow">Now in the shop</p>
+        <h2 class="h-lg" id="buy-title">Take a street home.</h2>
+        <p>All six posters are printed to order on archival matte paper, 11 × 17 in.</p>
+      </div>
+      <a class="button" href="{{ '/shop/' | relative_url }}">Shop the prints</a>
+    </div>
+  </div>
+</section>
+
+<section class="case-block" aria-labelledby="credits-title">
+  <h2 class="eyebrow" id="credits-title">Credits and open source</h2>
+  <ul class="case-note" style="margin-top: 0; padding-left: 1.1em;">
+    <li><a href="https://p5js.org">p5.js</a> 1.11, Processing Foundation (LGPL 2.1)</li>
+    <li><em>Generative Design</em> by Benedikt Gross, Hartmut Bohnacker, Julia Laub and Claudius Lazzeroni, for rule-based composition and parameterized grids</li>
+    <li><a href="https://github.com/Instrument/instrument-serif">Instrument Serif</a> by Instrument and <a href="https://rsms.me/inter/">Inter</a> by Rasmus Andersson (SIL Open Font License 1.1)</li>
+    <li>Architectural references: Rainbow Row, Herengracht, Alfama, the Haussmann boulevards, Habana Vieja and Hawa Mahal, drawn from general knowledge, not traced from photos.</li>
+    <li>Sketch code, city grammars and mockup scenes were written with help from an AI coding assistant (Claude), directed and edited by me.</li>
+  </ul>
+</section>

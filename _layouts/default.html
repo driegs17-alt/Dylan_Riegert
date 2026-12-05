@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+{% include head.html %}
+</head>
+<body class="{{ page.body_class }}">
+{% include header.html %}
+<main id="main" class="{{ page.main_class }}">
+{{ content }}
+</main>
+{% include footer.html %}
+{% include cart.html %}
+<script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+{%- for script in page.scripts %}
+<script src="{{ script | relative_url }}" defer></script>
+{%- endfor %}
+</body>
+</html>

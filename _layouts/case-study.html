@@ -1,0 +1,41 @@
+---
+layout: default
+---
+{%- assign work = site.work | sort: "order" -%}
+<article class="wrap" style="--tint: {{ page.tint | default: 'var(--paper-2)' }};">
+  <header class="case-cover">
+    <p class="rule-header"><span>Case study {{ page.number }}</span><span>{{ page.discipline }}</span><span>{{ page.year }}</span></p>
+    <h1 class="h-xl">{{ page.title_html | default: page.title }}</h1>
+    <p class="lede">{{ page.summary }}</p>
+  </header>
+
+  {%- if page.hero %}
+  <figure class="case-hero-media{% if page.hero_class %} {{ page.hero_class }}{% endif %}">
+    <img src="{{ page.hero | relative_url }}" alt="{{ page.hero_alt }}" width="{{ page.hero_w }}" height="{{ page.hero_h }}">
+  </figure>
+  {%- endif %}
+
+  {%- if page.meta %}
+  <dl class="case-meta">
+    {%- for m in page.meta %}
+    <div><dt>{{ m.label }}</dt><dd>{{ m.value }}</dd></div>
+    {%- endfor %}
+  </dl>
+  {%- endif %}
+
+  {{ content }}
+
+  {%- for w in work -%}
+    {%- if w.url == page.url -%}
+      {%- assign next_index = forloop.index | modulo: work.size -%}
+      {%- assign next = work[next_index] -%}
+    {%- endif -%}
+  {%- endfor %}
+  {%- if next %}
+  <a class="case-next" href="{{ next.url | relative_url }}">
+    <span class="eyebrow">Next project</span>
+    <strong>{{ next.title }} →</strong>
+  </a>
+  {%- endif %}
+  {%- if page.note %}<p class="case-note">{{ page.note }}</p>{% endif %}
+</article>

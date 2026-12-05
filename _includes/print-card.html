@@ -1,0 +1,13 @@
+{%- assign p = include.print -%}
+<a class="print-card reveal" href="{{ p.url | relative_url }}" style="--sky: {{ p.sky }};">
+  <div class="print-card-media">
+    <span class="print-no">No. {{ p.number }}</span>
+    <img src="{{ '/assets/img/shop/' | append: p.city | append: '-thumb.jpg' | relative_url }}" width="528" height="816" loading="lazy" alt="FAÇADES No. {{ p.number }}, {{ p.title }} poster">
+  </div>
+  <div class="print-card-text">
+    <h3>{{ p.title }}</h3>
+    <span class="price">{% if site.shop.status == "closed" %}Soon{% else %}${{ p.variants[0].price }}{% endif %}</span>
+    <p>No. {{ p.number }} · {{ p.coords }}</p>
+    <span class="dots" aria-hidden="true">{% for c in p.palette %}<i style="--c: {{ c.hex }};"></i>{% endfor %}</span>
+  </div>
+</a>

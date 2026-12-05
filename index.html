@@ -1,108 +1,127 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-   <meta name="description" content="Dylan Riegert is a graphic designer in Athens, Georgia, creating brand identities, campaigns and visual systems.">
-   
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dylan Riegert</title>
+---
+layout: default
+scripts:
+  - /assets/js/vendor/p5.min.js
+  - /assets/js/facades-street.js
+  - /assets/js/hero-street.js
+  - /assets/js/story.js
+description: Dylan Riegert is a graphic designer in Athens, Georgia, making brand identities, posters, information design and generative systems. Open to design roles.
+---
+{%- assign work = site.work | sort: "order" -%}
+{%- assign prints = site.prints | sort: "order" -%}
 
-    <link rel="stylesheet" href="https://use.typekit.net/uzw7mqq.css">
-    <link rel="stylesheet" href="css/style.css">
-</head>
+<section class="hero wrap">
+  <p class="rule-header"><span>Graphic designer</span><span>{{ site.location }}</span><span>Portfolio {{ site.time | date: "%Y" }}</span></p>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="hero-status">Open to design roles and freelance work</p>
+      <h1><span class="hero-sun">{% include doodles/sun.svg %}</span>I design <em>identities</em>, posters &amp; systems that make ideas easier to <span class="scribble">see{% include doodles/underline.svg %}</span>.</h1>
+      <p class="lede">I’m Dylan, a graphic design student at the University of Georgia. I work across branding, print, information design and generative code.</p>
+      <div class="button-row">
+        <a class="button" href="{{ '/work/' | relative_url }}">See my work</a>
+        <a class="button button--ghost" href="{{ '/shop/' | relative_url }}">Shop the prints</a>
+      </div>
+    </div>
 
-<body>
-    <header class="site-nav">
-        <a class="wordmark" href="index.html">DYLAN RIEGERT</a>
+    <figure class="hero-card" data-hero-card style="--sky: #F1E6D2;">
+      <div class="hero-card-paper">
+        <p class="hero-card-head"><span>FAÇADES</span><span data-hc-no>No. 01 / 06</span><span data-hc-coords>32.7765° N, 79.9311° W</span></p>
+        <p class="hero-card-city" data-hc-city>Charleston</p>
+        <div class="hero-card-street" id="street-sketch" data-city="charleston" data-seed="1670" data-animate="load" title="Click for a new street">
+          <img src="{{ '/assets/img/shop/charleston-detail.jpg' | relative_url }}" alt="" width="1000" height="1236" class="hero-card-fallback">
+        </div>
+        <ul class="hero-card-swatches" data-hc-swatches aria-hidden="true">
+          <li style="--c:#E9AFA3"></li><li style="--c:#F2D58E"></li><li style="--c:#A9C7D8"></li><li style="--c:#B9CDB0"></li><li style="--c:#22352D"></li>
+        </ul>
+      </div>
+      <figcaption class="hero-card-note">
+        <span class="hero-card-arrow">{% include doodles/arrow.svg %}</span>
+        <span>Drawn live by code. <button type="button" data-hc-new>Click for a new street ↻</button></span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
 
-        <nav aria-label="Primary navigation">
-            <ul class="nav-links">
-                <li><a href="case-studies.html">Case Studies</a></li>
-                <li><a href="services.html">Services</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+{% include marquee.html %}
 
-    <main>
-        <section class="hero">
-            <p class="eyebrow">Graphic Designer · Athens, Georgia</p>
+<section class="wrap section" aria-labelledby="work-title" style="padding-bottom: 0;">
+  <div class="section-head">
+    <h2 class="h-xl" id="work-title">Selected work</h2>
+    <a class="text-link" href="{{ '/work/' | relative_url }}">All projects →</a>
+  </div>
+  <div class="projects">
+    {%- for w in work limit: 5 %}
+    <a class="project reveal{% if forloop.first %} project--wide{% endif %}" href="{{ w.url | relative_url }}" style="--tint: {{ w.tint }};">
+      <div class="project-media{% if w.thumb_contain %} project-media--contain{% endif %}">
+        {%- if w.featured %}<span class="badge">Prints in the shop</span>{% endif %}
+        <img src="{{ w.thumb | relative_url }}" width="{{ w.thumb_w }}" height="{{ w.thumb_h }}" alt=""{% unless forloop.first %} loading="lazy"{% endunless %}>
+      </div>
+      <div class="project-text">
+        <h3>{{ w.title }}</h3>
+        <span class="project-year">{{ w.year }}</span>
+        <p>{{ w.discipline }}</p>
+      </div>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
 
-            <h1>
-                Dylan Riegert is a graphic designer creating visual identities,
-                campaigns, and communication systems.
-            </h1>
+<section class="section wrap" aria-labelledby="shop-title">
+  <div class="home-shop band-dark reveal">
+    {% include seal.html id="home" %}
+    <div class="home-shop-head">
+      <div>
+        <p class="triplet" style="margin-bottom: 18px; color: var(--copper);"><span>The shop</span><span>Series 01</span><span>Six cities</span></p>
+        <h2 class="display" id="shop-title">FAÇADES</h2>
+        <p>Six cities and the colors they are built from. Generative posters, printed to order on archival matte paper.</p>
+      </div>
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <a class="button" href="{{ '/shop/' | relative_url }}">Shop all six, ${{ prints[0].variants[0].price }} each</a>
+      </div>
+    </div>
+    <div class="story" data-story>
+      <div class="story-stage" aria-hidden="true">
+        <div class="story-frame">
+          {%- for p in prints %}
+          <img class="story-img{% if forloop.first %} is-on{% endif %}" data-story-img="{{ p.city }}" src="{{ '/assets/img/shop/' | append: p.city | append: '.jpg' | relative_url }}" width="1056" height="1632" alt=""{% unless forloop.first %} loading="lazy"{% endunless %}>
+          {%- endfor %}
+        </div>
+        <p class="story-count"><span data-story-no>01</span><span>/ 06</span></p>
+      </div>
+      <ol class="story-steps">
+        {%- for p in prints %}
+        <li class="story-step{% if forloop.first %} is-on{% endif %}" data-story-step="{{ p.city }}" data-no="{{ p.number }}">
+          <img class="story-thumb" src="{{ '/assets/img/shop/' | append: p.city | append: '-thumb.jpg' | relative_url }}" width="528" height="816" alt="" loading="lazy">
+          <p class="story-meta"><span>No. {{ p.number }}</span><span>{{ p.coords }}</span></p>
+          <h3 class="story-city">{{ p.title }}</h3>
+          <p class="story-note">{{ p.note }}</p>
+          <ul class="story-palette" aria-label="{{ p.title }} palette">
+            {%- for c in p.palette %}<li style="--c: {{ c.hex }};"><span>{{ c.name }}</span></li>{% endfor %}
+          </ul>
+          <p class="story-seed">Seed {{ p.seed }}: {{ p.seed_note }}.</p>
+          <a class="button button--ghost" href="{{ p.url | relative_url }}">{{ p.title }} print, ${{ p.variants[0].price }}</a>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
 
-            <div class="hero-bottom">
-                <p>
-                    I make thoughtful, clear, and memorable work across branding,
-                    print, information design, advertising, and digital spaces.
-                </p>
-
-                <a class="button-link" href="case-studies.html">View Case Studies</a>
-            </div>
-        </section>
-
-        <section class="about-section">
-            <div class="section-heading">
-                <p class="eyebrow">About</p>
-                <h2>Design that makes ideas easier to see and understand.</h2>
-            </div>
-
-            <div class="about-text">
-                <p>
-                    I am a University of Georgia student studying graphic design
-                    and visual communication. My work combines concept development,
-                    typography, illustration, layout, and visual storytelling.
-                </p>
-
-                <p>
-                    I am especially interested in branding, advertising, editorial
-                    design, packaging, and systems that help people navigate
-                    information more clearly.
-                </p>
-            </div>
-        </section>
-
-        <section class="selected-work">
-            <div class="section-heading">
-                <p class="eyebrow">Case Studies</p>
-                <h2>A few recent projects.</h2>
-            </div>
-
-            <div class="work-list">
-                <a class="work-row" href="stdwytk.html">
-                    <span>Stuff They Don’t Want You to Know</span>
-                    <span>Brand Identity</span>
-                    <span>2026</span>
-                </a>
-
-                <a class="work-row" href="case-studies.html#milk">
-                    <span>Visual Codes for Milk</span>
-                    <span>Information Design</span>
-                    <span>2026</span>
-                </a>
-
-                <a class="work-row" href="case-studies.html#conservation">
-                    <span>Eye on Conservation</span>
-                    <span>Exhibition Campaign</span>
-                    <span>2026</span>
-                </a>
-
-                <a class="work-row" href="case-studies.html#pikes-peak">
-                    <span>Pike’s Peak</span>
-                    <span>Event Branding</span>
-                    <span>2026</span>
-                </a>
-            </div>
-
-            <a class="text-link" href="case-studies.html">See all case studies →</a>
-        </section>
-    </main>
-
-  <footer class="site-footer">
-    <p>© 2026 Dylan Riegert · Athens, Georgia</p>
-    <a href="mailto:driegs17@icloud.com">driegs17@icloud.com</a>
-  </footer>
-</body>
-</html>
+<section class="wrap intro-split reveal" aria-labelledby="about-title">
+  <div>
+    <p class="eyebrow">About</p>
+    <h2 class="big-quote" id="about-title">Design that makes ideas easier to see and understand.</h2>
+  </div>
+  <div class="intro-body">
+    <p>I start with the communication problem, then build the visual system that solves it, from a milk carton you can read without words to a podcast that redacts its own name.</p>
+    <p>I’m most at home in branding, campaigns, editorial and packaging, and I write code when a system needs to generate its own variations.</p>
+    <ul class="skills" aria-label="Skills">
+      <li class="tag">Brand identity</li><li class="tag">Typography</li><li class="tag">Campaigns</li>
+      <li class="tag">Information design</li><li class="tag">Packaging</li><li class="tag tag--sun">Generative design (p5.js)</li>
+    </ul>
+    <div class="button-row">
+      <a class="button" href="{{ '/about/' | relative_url }}">About &amp; résumé</a>
+      <a class="button button--ghost" href="{{ '/contact/' | relative_url }}">Get in touch</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,93 @@
+---
+layout: default
+title: About
+nav: about
+description: About Dylan Riegert, a graphic designer and University of Georgia student in Athens, Georgia. Résumé, skills, education and selected projects.
+redirect_from:
+  - /services.html
+---
+{%- assign resume_path = "/assets/files/dylan-riegert-resume.pdf" -%}
+{%- assign portrait_path = "/assets/img/about/portrait.jpg" -%}
+{%- assign has_resume = site.static_files | where: "path", resume_path | size -%}
+{%- assign has_portrait = site.static_files | where: "path", portrait_path | size -%}
+<div class="wrap">
+  <header class="page-head">
+    <p class="rule-header"><span>About</span><span>{{ site.location }}</span><span>Résumé</span></p>
+  </header>
+
+  <section class="about-grid" aria-labelledby="about-title">
+    <figure class="portrait">
+      {%- if has_portrait > 0 %}
+      <img src="{{ portrait_path | relative_url }}" alt="Portrait of Dylan Riegert" width="1200" height="1500">
+      {%- else %}
+      <div class="portrait-placeholder">{% include doodles/house.svg %}</div>
+      {%- endif %}
+    </figure>
+    <div class="about-copy">
+      <h1 class="big-quote" id="about-title">Hi, I’m Dylan. I design things that make ideas <em>easier to see</em>.</h1>
+      <p>I’m a graphic designer studying graphic design and visual communication at the University of Georgia in Athens. My work combines concept development, typography, illustration, layout and visual storytelling.</p>
+      <p>I’m drawn to branding, advertising, editorial design and packaging, and to systems that make information easier to navigate. Lately that has meant writing code: my FAÇADES poster series is drawn entirely by a p5.js system I built, and it now sells as prints in my shop.</p>
+      <p>I’m looking for full-time design roles and freelance projects in branding, campaigns and marketing design.</p>
+      <div class="button-row" style="margin-top: 32px;">
+        {%- if has_resume > 0 %}
+        <a class="button" href="{{ resume_path | relative_url }}" download>Download résumé (PDF)</a>
+        {%- else %}
+        <a class="button" href="mailto:{{ site.email }}?subject=R%C3%A9sum%C3%A9%20request">Request my résumé</a>
+        {%- endif %}
+        <a class="button button--ghost" href="{{ '/contact/' | relative_url }}">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section resume" id="resume" aria-labelledby="resume-title">
+    <div class="resume-head">
+      <h2 class="h-xl" id="resume-title">Résumé</h2>
+      <p class="lede">The short version. {% if has_resume > 0 %}<a href="{{ resume_path | relative_url }}" download>Download the PDF</a> for the full one.{% endif %}</p>
+    </div>
+    <div>
+      <div class="resume-section">
+        <h3>Education</h3>
+        <div class="resume-item">
+          <h4>University of Georgia</h4><span class="when">Athens, GA</span>
+          <p>Graphic design and visual communication</p>
+        </div>
+      </div>
+
+      <div class="resume-section">
+        <h3>Selected projects</h3>
+        {%- assign work = site.work | sort: "order" -%}
+        {%- for w in work %}
+        <div class="resume-item">
+          <h4><a href="{{ w.url | relative_url }}" style="text-decoration: none;">{{ w.title }}</a></h4><span class="when">{{ w.year }}</span>
+          <p>{{ w.discipline }}</p>
+        </div>
+        {%- endfor %}
+      </div>
+
+      <div class="resume-section">
+        <h3>What I do</h3>
+        <div class="skill-cols">
+          <div>
+            <h4>Design</h4>
+            <ul class="plain-list">
+              <li>Brand identity &amp; guidelines</li>
+              <li>Print, posters &amp; editorial</li>
+              <li>Campaign &amp; social design</li>
+              <li>Information design</li>
+              <li>Packaging</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Tools</h4>
+            <ul class="plain-list">
+              <li>Adobe Illustrator, InDesign, Photoshop</li>
+              <li>Figma</li>
+              <li>p5.js (generative design)</li>
+              <li>HTML &amp; CSS</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
